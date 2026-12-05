@@ -81,7 +81,7 @@ public class BlahBlah {
 			}
 
 			long elapsed = System.nanoTime() - start;
-			System.out.printf("%s elapsed time: %.3f ms%n", 
+			System.out.printf("%s elapsed time: %.3f ms%n\n", 
 				mapType, elapsed / 1_000_000.0);
 
 		}//End of map type loop
