@@ -1,5 +1,7 @@
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 
 public class BlahBlah {
@@ -15,7 +17,17 @@ public class BlahBlah {
 		//Make capitalization and store the words in a list.
 		text = text.toLowerCase(Locale.ROOT);
 
-		System.out.println(text);
+		//Split on whitespace and store the words in a list.
+		List<String> words = new ArrayList<>();
+        for (String word : text.split("\\s+")) {
+			if (!word.isEmpty()) {
+				words.add(word);
+			}
+		}
+
+		//Temporary output to check the file was read correctly and punctuation was removed.
+		System.out.println("Words read: " + words.size());
+		System.out.println(words);
 
 
 	}//End of main method
