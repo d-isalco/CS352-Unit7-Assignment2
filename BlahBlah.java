@@ -3,11 +3,11 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.TreeMap;
 
 public class BlahBlah {
 
 	public static void main(String[] args) throws Exception {
-		System.out.println("Blah Blah Blah, Ginger");
 
 		String text = Files.readString(Path.of("sample.txt"));
 
@@ -29,6 +29,14 @@ public class BlahBlah {
 		System.out.println("Words read: " + words.size());
 		System.out.println(words);
 
+		TreeMap<String, Integer> wordCount = new TreeMap<>();
+
+		for (String word : words) {
+			int currentCount = wordCount.getOrDefault(word, 0);
+			wordCount.put(word, currentCount + 1);
+		}
+
+		System.out.println("Word counts: " + wordCount);
 
 	}//End of main method
 
