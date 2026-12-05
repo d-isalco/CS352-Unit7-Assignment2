@@ -10,7 +10,7 @@ public class BlahBlah {
 
 	public static void main(String[] args) throws Exception {
 
-		String text = Files.readString(Path.of("sample.txt"));
+		String text = Files.readString(Path.of("Meditations.txt"));
 
 		// Remove only the punctuation from the text
 		text = text.replaceAll("[,.?!]", "");
@@ -26,10 +26,7 @@ public class BlahBlah {
 			}
 		}
 
-		//Temporary output to check the file was read correctly and punctuation was removed.
-		System.out.println("Words read: " + words.size());
-		System.out.println(words);
-
+		long treeStart = System.nanoTime();
 		TreeMap<String, Integer> wordCount = new TreeMap<>();
 
 		for (String word : words) {
@@ -66,6 +63,10 @@ public class BlahBlah {
 		for (Map.Entry<String, Integer> entry : topWords) {
 			System.out.println(entry.getKey() + " = " + entry.getValue());
 		}
+
+		long treeElapsed = System.nanoTime() - treeStart;
+		System.out.printf("TreeMap elapsed time: %.3f ms%n", treeElapsed / 1_000_000.0);
+
 
 	}//End of main method
 
