@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.TreeMap;
+import java.util.Map;
 
 public class BlahBlah {
 
@@ -36,7 +37,35 @@ public class BlahBlah {
 			wordCount.put(word, currentCount + 1);
 		}
 
-		System.out.println("Word counts: " + wordCount);
+		List<Map.Entry<String, Integer>> topWords = new ArrayList<>();
+
+		for (Map.Entry<String, Integer> entry : wordCount.entrySet()) {
+			String word = entry.getKey();
+
+			if (word.length() > 6) {
+				int position = 0;
+
+				//Keep their counts fitst. Equal counts keep their current order.
+				while (position < topWords.size()
+				&& topWords.get(position).getValue() >= entry.getValue()) {	
+					position++;
+				}
+
+				if (position < 5 ){
+					topWords.add(position, entry);
+
+					if (topWords.size() > 5) {
+						topWords.remove(5);
+					}
+				}
+
+			}
+		}//End of for loop
+
+		System.out.println("Top words: ");
+		for (Map.Entry<String, Integer> entry : topWords) {
+			System.out.println(entry.getKey() + " = " + entry.getValue());
+		}
 
 	}//End of main method
 
