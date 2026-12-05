@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.TreeMap;
 import java.util.Map;
+import java.util.HashMap;
 
 public class BlahBlah {
 
@@ -26,48 +27,63 @@ public class BlahBlah {
 			}
 		}
 
-		long treeStart = System.nanoTime();
-		TreeMap<String, Integer> wordCount = new TreeMap<>();
+		for (String mapType : List.of("TreeMap", "HashMap")){
+			System.out.println(mapType + " top words: ");
 
-		for (String word : words) {
-			int currentCount = wordCount.getOrDefault(word, 0);
-			wordCount.put(word, currentCount + 1);
-		}
+			long start = System.nanoTime();
+			Map<String, Integer> wordCount;
+			if (mapType.equals("TreeMap")) {
+				wordCount = new TreeMap<>();
+			} else {
+				wordCount = new HashMap<>();
+			}
 
-		List<Map.Entry<String, Integer>> topWords = new ArrayList<>();
+			for (String word : words) {
+				int currentCount = wordCount.getOrDefault(word, 0);
+				wordCount.put(word, currentCount + 1);
+			}
 
-		for (Map.Entry<String, Integer> entry : wordCount.entrySet()) {
-			String word = entry.getKey();
+			List<Map.Entry<String, Integer>> topWords = new ArrayList<>();
 
-			if (word.length() > 6) {
+			for (Map.Entry<String, Integer> entry : wordCount.entrySet()) {
+				String word = entry.getKey();
+				if (word.length() <= 6 ) {
+					continue;
+				}
+
 				int position = 0;
 
-				//Keep their counts fitst. Equal counts keep their current order.
-				while (position < topWords.size()
-				&& topWords.get(position).getValue() >= entry.getValue()) {	
+				while (position < topWords.size()) {
+					Map.Entry<String, Integer> current = topWords.get(position);
+
+	
+					if (entry.getValue() > current.getValue()
+						|| (entry.getValue().equals(current.getValue())
+							&& word.compareTo(current.getKey()) < 0)){
+							
+						break;
+					}
+
 					position++;
 				}
 
-				if (position < 5 ){
+				if (position < 5) {
 					topWords.add(position, entry);
-
 					if (topWords.size() > 5) {
 						topWords.remove(5);
-					}
+					}	
+				
 				}
+			}//End of for loop
 
+			for (Map.Entry<String, Integer> entry : topWords) {
+				System.out.println(entry.getKey() + " = " + entry.getValue());
 			}
-		}//End of for loop
 
-		System.out.println("Top words: ");
-		for (Map.Entry<String, Integer> entry : topWords) {
-			System.out.println(entry.getKey() + " = " + entry.getValue());
-		}
+			long elapsed = System.nanoTime() - start;
+			System.out.printf("%s elapsed time: %.3f ms%n", 
+				mapType, elapsed / 1_000_000.0);
 
-		long treeElapsed = System.nanoTime() - treeStart;
-		System.out.printf("TreeMap elapsed time: %.3f ms%n", treeElapsed / 1_000_000.0);
-
-
-	}//End of main method
-
+		}//End of map type loop
+	}//End of Main
 }//End of class
